@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0b1f3a;
+  --color-primary-light: #162e4d;
+  --color-secondary: #c8a96a;
+  --color-secondary-light: #d4bd8a;
+  --color-gold: #C8A96A;
+  --color-bg: #f9f9f9;
+  --font-sans: "Inter", "Cairo", sans-serif;
+  --font-serif: "Amiri", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-gray-900 leading-relaxed overflow-x-hidden;
+    font-family: var(--font-sans);
+  }
+
+  [dir="rtl"] {
+    font-family: "Cairo", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif text-primary font-bold;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3 {
+    font-family: "Amiri", serif;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-[1200px] mx-auto px-6;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+
+  .btn {
+    @apply px-8 py-3 rounded-sm font-semibold inline-flex items-center gap-2 transition-all duration-300 transform;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-light hover:-translate-y-1;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-secondary text-primary hover:bg-secondary hover:text-white hover:-translate-y-1;
+  }
+}
